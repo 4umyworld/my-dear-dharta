@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Cayaank ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ color:#fff0f7;
+ font-family:'DM Sans',sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 35%,#44204e,transparent 50%),
+ radial-gradient(ellipse at 10% 90%,#251b45,transparent 45%),
+ linear-gradient(145deg,#080914,#160d24,#090913);
+ overflow-x:hidden;
+}
+
+.stars{
+ position:fixed;inset:0;
+ pointer-events:none;z-index:0;
+}
+
+.star{
+ position:absolute;width:2px;height:2px;
+ background:white;border-radius:50%;
+ box-shadow:0 0 8px white;
+ animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.7)}
+}
+
+#fireworks{
+ position:fixed;inset:0;
+ width:100%;height:100%;
+ pointer-events:none;z-index:1;
+}
+
+.container{
+ position:relative;z-index:2;
+ width:min(90%,480px);
+ margin:auto;padding:55px 0 40px;
+ text-align:center;
+}
+
+.top{
+ font-size:10px;letter-spacing:5px;
+ color:#d7a9ce;text-transform:uppercase;
+}
+
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(37px,10vw,53px);
+ font-weight:500;line-height:1.2;
+ margin:25px 0 12px;
+}
+
+h1 span{color:#f1a5d0;font-style:italic}
+
+.subtitle{
+ color:#c7b4ce;font-size:12px;
+ letter-spacing:1px;line-height:2;
+}
+
+.line{
+ width:55px;height:1px;
+ background:#b47ba8;margin:30px auto;
+}
+
+.date{
+ color:#f3b5d8;
+ font-family:'Playfair Display',serif;
+ font-size:22px;letter-spacing:3px;
+}
+
+.envelope-area{
+ margin:50px auto 25px;
+ perspective:800px;
+}
+
+.envelope{
+ position:relative;width:210px;height:145px;
+ margin:auto;cursor:pointer;
+ background:linear-gradient(140deg,#c47aab,#75476e);
+ border-radius:5px;
+ box-shadow:0 15px 50px #0009,0 0 35px #d77bb533;
+ transition:.5s;
+}
+
+.envelope:hover{transform:translateY(-7px)}
+
+.flap{
+ position:absolute;inset:0;
+ background:#e3a1c7;
+ clip-path:polygon(0 0,100% 0,50% 65%);
+ transform-origin:top;
+ transition:transform .8s;
+ z-index:3;
+}
+
+.seal{
+ position:absolute;top:52px;
+ left:calc(50% - 17px);
+ width:34px;height:34px;
+ border-radius:50%;background:#672d56;
+ display:grid;place-items:center;
+ font-size:17px;z-index:4;
+}
+
+.envelope.open .flap{
+ transform:rotateX(180deg);
+}
+
+.hint{
+ font-size:11px;color:#c9a9c8;
+ letter-spacing:2px;animation:pulse 2s infinite;
+}
+
+@keyframes pulse{50%{opacity:.45}}
+
+.letter{
+ display:none;text-align:left;
+ margin:30px 0;padding:30px 25px;
+ border:1px solid #dba5ca55;
+ border-radius:17px;
+ background:linear-gradient(145deg,#25162cdd,#100e20ee);
+ backdrop-filter:blur(18px);
+ box-shadow:0 15px 55px #0005;
+ animation:show 1s ease;
+}
+
+@keyframes show{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.letter small{
+ color:#d9a4cc;letter-spacing:3px;font-size:9px;
+}
+
+.letter h2{
+ font-family:'Playfair Display',serif;
+ color:#f3b7d8;font-size:28px;
+ font-weight:500;margin:15px 0;
+}
+
+#typed{
+ white-space:pre-wrap;
+ font-size:13px;line-height:2.1;
+ color:#e9d9e9;overflow-wrap:anywhere;
+}
+
+.signature{
+ text-align:right;
+ font-family:'Playfair Display',serif;
+ font-style:italic;color:#f5b2d4;
+ margin-top:25px;
+}
+
+button{
+ border:1px solid #d99bc8;
+ background:#a45e91;color:white;
+ padding:13px 25px;border-radius:30px;
+ font-size:11px;letter-spacing:2px;
+ cursor:pointer;transition:.3s;
+ font-family:inherit;
+}
+
+button:hover{
+ background:#d17eae;
+ box-shadow:0 0 20px #db8cbd66;
+}
+
+.final{
+ display:none;margin-top:35px;
+ font-family:'Playfair Display',serif;
+ font-style:italic;font-size:24px;
+ color:#f1b3d6;line-height:1.7;
+ animation:show 1s;
+}
+
+footer{
+ color:#947d9d;font-size:9px;
+ letter-spacing:3px;margin-top:45px;
+}
+
+.heart{
+ position:fixed;pointer-events:none;
+ z-index:5;animation:float 5s linear forwards;
+}
+
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+ .star{animation:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+ <div class="top">A little something for you</div>
+
+ <h1>My favorite<br><span>chapter.</span></h1>
+
+ <p class="subtitle">
+ SOME MEMORIES NEVER FADE,<br>
+ SOME PEOPLE NEVER LOSE THEIR MEANING.
+ </p>
+
+ <div class="line"></div>
+
+ <div class="date">31 · 12 · 2026</div>
+
+ <p class="subtitle">
+ One last letter before the new year begins ♡
+ </p>
+
+ <div class="envelope-area">
+  <div class="envelope" id="envelope"
+       onclick="openLetter()">
+   <div class="flap"></div>
+   <div class="seal">♥</div>
+  </div>
+ </div>
+
+ <div class="hint" id="hint">
+  ✦ TAP THE ENVELOPE TO OPEN ✦
+ </div>
+
+ <div class="letter" id="letter">
+  <small>TO THE PERSON I CHERISH</small>
+  <h2>Dear, Cayaank ♡</h2>
+
+  <div id="typed"></div>
+
+  <div class="signature">
+   With all my love,<br>
+   Your favorite girl ♡
+  </div>
+ </div>
+
+ <button onclick="showEnding()">
+  A little wish for us ✧
+ </button>
+
+ <div class="final" id="ending">
+  "New year, new memories,<br>
+  but still the same person<br>
+  I want beside me." ❤️
+
+  <p style="font-size:14px">
+   Happy New Year, my Cayaank! 🥺💗
+  </p>
+ </div>
+
+ <footer>MADE WITH LOVE · 2027</footer>
+</div>
+
+<script>
+
+// BINTANG
+const starBox=document.getElementById("stars");
+
+for(let i=0;i<100;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*3+"s";
+ starBox.appendChild(s);
+}
+
+// SURAT CINTA
+const message=`Happy New Year, cayaank!
+
+Ga nyangka udah 2 tahun hubungan kita berjalan dan udah banyak badai yg kita lewati demi mempertahankan hubungan ini ❤️‍🩹
+
+Makasih ya cayank udah mau bertahan lagi dan lagi sampe titik ini. Makasih banyak cayank udah hadir di hidup aku. Kehadiran mu bener bener bikin aku senengggg banget 🥺💗
+
+Aku seneng bener bener bahagia sama kamu. Dari awal kita kenal aku ga nyangka kita bakal sampe di titik ini jalani hidup bareng. Walau jarak kita jauh tapi aku mau banyak banyak terima kasih ke cayank karna udh mau berusaha bareng aku.
+
+Aku minta maaf karna keras kepala, ngegas, atau menimbulkan masalah yg bener bener buat kamu kuwalahan sama aku. Tapi aku seneng banget cayank masih sayang sama aku 💗💗💗
+
+Aku tau pasti ga mudah buat sampe di titik ini. Aku harap kedepannya kita makin dewasa dan makin saling mengerti satu sama lain tanpa ada masalah apapun itu lagi 🥺
+
+Aku bener bener seneng banget sama kamu cayank.
+
+Thank you for staying.
+I love you, always. ❤️`;
+
+let opened=false;
+
+function openLetter(){
+ if(opened)return;
+ opened=true;
+
+ document.getElementById("envelope")
+ .classList.add("open");
+
+ document.getElementById("hint")
+ .style.display="none";
+
+ setTimeout(()=>{
+  document.getElementById("letter")
+  .style.display="block";
+  typeText();
+ },700);
+}
+
+function typeText(){
+ let i=0;
+ const target=document.getElementById("typed");
+
+ function write(){
+  if(i<message.length){
+   target.textContent+=message.charAt(i);
+   i++;
+   setTimeout(write,25);
+  }
+ }
+ write();
+}
+
+// KEMBANG API
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+let W,H;
+let particles=[];
+let rockets=[];
+let lastLaunch=0;
+
+function resize(){
+ W=canvas.width=window.innerWidth;
+ H=canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+const colors=[
+ "#ff8ecb","#ffda8a","#c9a0ff",
+ "#ffffff","#ff6b9d","#a5e5ff"
+];
+
+function launchRocket(){
+ rockets.push({
+  x:Math.random()*W,
+  y:H+5,
+  targetY:H*(0.18+Math.random()*0.42),
+  speed:5+Math.random()*3,
+  color:colors[Math.floor(Math.random()*colors.length)]
+ });
+}
+
+function explode(x,y,color){
+ for(let i=0;i<65;i++){
+  const angle=Math.PI*2*i/65;
+  const speed=Math.random()*4+1;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   alpha:1,
+   color,
+   size:Math.random()*2+1
+  });
+ }
+}
+
+function animateFireworks(time){
+ ctx.clearRect(0,0,W,H);
+
+ if(time-lastLaunch>950){
+  launchRocket();
+  lastLaunch=time;
+ }
+
+ for(let i=rockets.length-1;i>=0;i--){
+  let r=rockets[i];
+  r.y-=r.speed;
+
+  ctx.fillStyle=r.color;
+  ctx.shadowBlur=15;
+  ctx.shadowColor=r.color;
+  ctx.beginPath();
+  ctx.arc(r.x,r.y,3,0,Math.PI*2);
+  ctx.fill();
+
+  if(r.y<=r.targetY){
+   explode(r.x,r.y,r.color);
+   rockets.splice(i,1);
+  }
+ }
+
+ for(let i=particles.length-1;i>=0;i--){
+  let p=particles[i];
+
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=0.035;
+  p.vx*=0.99;
+  p.vy*=0.99;
+  p.alpha-=0.012;
+
+  if(p.alpha<=0){
+   particles.splice(i,1);
+   continue;
+  }
+
+  ctx.globalAlpha=p.alpha;
+  ctx.fillStyle=p.color;
+  ctx.shadowBlur=12;
+  ctx.shadowColor=p.color;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ ctx.globalAlpha=1;
+ ctx.shadowBlur=0;
+
+ requestAnimationFrame(animateFireworks);
+}
+
+requestAnimationFrame(animateFireworks);
+
+// HATI TERBANG
+function showEnding(){
+ const ending=document.getElementById("ending");
+ ending.style.display="block";
+ ending.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+ for(let i=0;i<25;i++){
+  setTimeout(()=>{
+   let h=document.createElement("div");
+   h.className="heart";
+   h.textContent=["♡","♥","✨"][Math.floor(Math.random()*3)];
+   h.style.left=Math.random()*100+"vw";
+   h.style.bottom="-20px";
+   h.style.fontSize=(15+Math.random()*20)+"px";
+
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),5000);
+  },i*100);
+ }
+}
+
+</script>
+</body>
+</html>
